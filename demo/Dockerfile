@@ -1,7 +1,7 @@
 # Supertext django CMS demo: django CMS 5 + djangocms-text + this package, on PostgreSQL.
 # Build context is the repository root:
 #   docker build -f demo/Dockerfile -t supertext-djangocms-demo .
-FROM python:3.15-slim
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
