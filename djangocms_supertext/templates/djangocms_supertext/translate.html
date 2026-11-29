@@ -38,6 +38,7 @@
   <p class="st-page">{% translate "Page" %}: <strong>{{ page }}</strong></p>
 
   {% if not configured %}
+    {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
     <p class="errornote">{% translate "Supertext is not set up yet: an administrator needs to set SUPERTEXT_API_KEY." %}<br>{% blocktranslate trimmed %}No Supertext account yet? <a href="{{ signup_url }}" target="_blank" rel="noopener">Create one at supertext.com</a>. Generate your API key at <a href="{{ api_key_url }}" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role).{% endblocktranslate %}</p>
   {% endif %}
 
@@ -77,6 +78,7 @@
                    {% if lang.code in form.targets.value %}checked{% endif %}>
             <label for="st-{{ lang.code }}">{{ lang.name }} <code>{{ lang.code }}</code></label>
             {% if lang.last_translation %}
+              {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
               <span class="st-chip">{% blocktranslate with date=lang.last_translation|date:"SHORT_DATE_FORMAT" %}Translated with Supertext on {{ date }}{% endblocktranslate %}</span>
             {% elif lang.exists %}
               <span class="st-chip">{% translate "Already translated" %}</span>
@@ -100,6 +102,7 @@
     <p class="st-hint">{% translate "Translate the file in a translation tool, by a translator or in the Supertext web app, then import it here." %}</p>
     {% if export_error %}<p class="errornote">{{ export_error }}</p>{% endif %}
     {% if export_form.non_field_errors %}<p class="errornote">{{ export_form.non_field_errors|join:" " }}</p>{% endif %}
+    {# nosemgrep: django-no-csrf-token -- the csrf_token tag is on the next line #}
     <form method="post" action="{{ export_url }}" data-supertext-export>
       {% csrf_token %}
       <fieldset>

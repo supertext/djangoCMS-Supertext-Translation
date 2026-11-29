@@ -17,6 +17,7 @@
       {% else %}<strong>{% translate "Missing: set SUPERTEXT_API_KEY" %}</strong>{% endif %}
     </td></tr>
     <tr><th>{% translate "API key check" %}</th><td data-supertext-key-check="{{ check.status|default:'' }}">
+      {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
       {% if check %}{{ check_html }} <span class="help">{% blocktranslate trimmed with time=checked_at|date:"DATETIME_FORMAT"|default:check.checked_at %}checked {{ time }}{% endblocktranslate %}</span>{% else %}{% translate "Not checked yet." %}{% endif %}
     </td></tr>
     <tr><th>{% translate "API" %}</th><td><code data-supertext-endpoint>{{ options.base_url }}</code></td></tr>
@@ -24,6 +25,7 @@
     <tr><th>{% translate "Timeout per language" %}</th><td>{{ options.timeout|floatformat:0 }} s</td></tr>
     <tr><th>{% translate "Plugin version" %}</th><td data-supertext-version>{% if version.url %}<a href="{{ version.url }}" target="_blank" rel="noopener">{{ version.number }}</a>{% else %}{{ version.number }}{% endif %}</td></tr>
   </table>
+  {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
   <p class="help" data-supertext-key-help>{% blocktranslate trimmed %}No Supertext account yet? <a href="{{ signup_url }}" target="_blank" rel="noopener">Create one at supertext.com</a>. Generate your API key at <a href="{{ api_key_url }}" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role).{% endblocktranslate %}</p>
   <form method="post" style="margin: 12px 0 28px">
     {% csrf_token %}
@@ -58,6 +60,7 @@
           <tr data-supertext-language="{{ lang.code }}">
             <td>{{ lang.name }} <code>{{ lang.code }}</code>{% if sites|length > 1 %}<br><span class="help" data-supertext-domain>{% for site in lang.sites %}{{ site.domain }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}</td>
             <td data-supertext-target="{{ lang.code }}">
+              {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
               <select name="target-{{ lang.code }}" data-supertext-select{% if lang.override %} disabled{% endif %} aria-label="{% blocktranslate trimmed with name=lang.name %}Supertext language for {{ name }}{% endblocktranslate %}">
                 {% for value, label in target_choices %}<option value="{{ value }}"{% if value == lang.selected %} selected{% endif %}>{{ label }}</option>{% endfor %}
               </select>
@@ -76,6 +79,7 @@
               {% if lang.politeness_unsupported %}<br><strong class="errornote" style="display: inline; padding: 2px 6px; margin: 0" data-supertext-no-politeness>{% translate "Supertext offers no formal/informal choice for this language" %}</strong>{% endif %}
             </td>
             <td>
+              {# nosemgrep: template-blocktranslate-no-escape -- Django autoescapes the variables in blocktranslate; the texts are this package's own .po files #}
               <input type="checkbox" name="review-{{ lang.code }}" value="1" data-supertext-review{% if lang.review %} checked{% endif %}{% if lang.override_review or not options.review_enabled %} disabled{% endif %} aria-label="{% blocktranslate trimmed with name=lang.name %}Translation review for {{ name }}{% endblocktranslate %}">
               {% if lang.override_review %}<br><span class="help">{% translate "Set under LANGUAGES in the SUPERTEXT setting." %}</span>{% endif %}
             </td>

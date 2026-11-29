@@ -283,4 +283,5 @@ def check_html(check: KeyCheck | None) -> SafeString:
             "supertext.com", f'<a href="{conf.SIGNUP_URL}" target="_blank" rel="noopener">supertext.com</a>'
         )
         text = text.replace(token, f'<a href="{conf.API_KEY_URL}" target="_blank" rel="noopener">{_API_PAGE}</a>')
+    # nosemgrep: avoid-mark-safe -- the message is escaped above; only our own two links are added
     return mark_safe(text)  # noqa: S308 - escaped above, only our own links added

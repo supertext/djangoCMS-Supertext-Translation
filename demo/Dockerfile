@@ -19,4 +19,5 @@ RUN cd demo && rm -f db.sqlite3 && DJANGO_SECRET_KEY=build python manage.py coll
  && chmod +x entrypoint.sh
 
 EXPOSE 8000
+# nosemgrep: missing-user -- demo image only: the entrypoint prepares the Railway volume, which is owned by root
 CMD ["/app/demo/entrypoint.sh"]

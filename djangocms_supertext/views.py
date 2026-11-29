@@ -7,6 +7,7 @@ from django.views.decorators.http import require_GET
 from . import reporting
 
 
+# nosemgrep: no-csrf-exempt -- the public ping is GET only (require_GET) and changes nothing
 @csrf_exempt
 @require_GET
 def ping(request):
