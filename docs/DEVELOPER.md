@@ -288,8 +288,6 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests: minor and patc
 
 `.github/workflows/dependabot-merge.yml` merges a minor or patch package update by itself once every other check on its pull request has passed (it waits up to 85 minutes and leaves the pull request alone if a check fails). GitHub Actions updates and majors stay for a person: the workflow's built-in token can't merge changes to workflow files, and a major needs a decision. Merges by the workflow don't start CI on `main`; the weekly health check looks at `main`.
 
-Temporary pin (29 November 2026): lxml 6.2.1 came without Python 3.15 wheels, so the demo pins `lxml==6.2.0` (`demo/requirements.txt`) and the `test` extra excludes 6.2.1. Lift both once lxml ships 3.15 wheels again.
-
 ## Releasing
 
 Releases are published by `.github/workflows/release.yml` when the version is officially bumped; nobody tags or creates releases by hand.

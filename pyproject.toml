@@ -23,8 +23,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-# lxml != 6.2.1: that release has no Python 3.15 wheels yet (29 November 2026); drop once it does
-test = ["pytest>=8", "pytest-django>=4.9", "djangocms-text>=0.5", "polib>=1.2", "lxml!=6.2.1"]
+test = ["pytest>=8", "pytest-django>=4.9", "djangocms-text>=0.5", "polib>=1.2"]
 
 [project.urls]
 Homepage = "https://github.com/Supertext/djangoCMS-Supertext-Translation"
