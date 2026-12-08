@@ -1,6 +1,6 @@
 """
 Version reports to the Supertext Commando Center, the automatic API key check and the callback
-ping (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
+ping (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
 
 The protocol is Supertext Plugin Health's (``_vendor/plugin_health``: ``InstallationReporter``,
 ``ping_response``, ``reports_enabled``), the key check the Supertext SDK's (``check_api_key``); this
