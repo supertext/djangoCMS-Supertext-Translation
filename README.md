@@ -1,5 +1,7 @@
 # Supertext Translation for django CMS
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17920/badge)](https://www.bestpractices.dev/projects/17920)
+
 Translate django CMS pages into the site's other languages with **Supertext AI**, right from the toolbar.
 
 ![Demo: an English page in django CMS, the toolbar's Language menu → Translate with Supertext…, Translate in the dialog for German, French and Italian, and the German version of the page](docs/images/demo.gif)
@@ -136,6 +138,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=django-cms): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
