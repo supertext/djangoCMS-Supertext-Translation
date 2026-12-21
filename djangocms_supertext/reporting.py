@@ -41,6 +41,10 @@ from ._vendor.supertext import SDK_VERSION
 from ._vendor.supertext import v1 as sdk
 from .client import PLUGIN_NAME, SupertextClient
 
+#: The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case
+#: (integrations-demo-assets → DEMOS.md). PLUGIN_NAME stays the name in the User-Agent.
+PLUGIN_SLUG = "djangocms-supertext-translation"
+
 logger = logging.getLogger(__name__)
 
 #: PLUGIN_NAME (from .client): the GitHub repository name (the center reads the latest release from it).
@@ -132,7 +136,7 @@ def reporter(options: conf.Options, url: str | None, languages: list[dict] | Non
     kwargs = {
         "enabled": options.reports_enabled and bool(url),
         "site_url": url or "",
-        "plugin": NameVersion(PLUGIN_NAME, __version__),
+        "plugin": NameVersion(PLUGIN_SLUG, __version__),
         "system": NameVersion("django CMS", django_cms_version()),
         "sdk_version": SDK_VERSION,
         "callback_url": url + path if url and path else None,
@@ -147,7 +151,7 @@ def reporter(options: conf.Options, url: str | None, languages: list[dict] | Non
 
 def ping(challenge) -> PingResponse:
     """The ping route's answer (404 while version reports are off)."""
-    return ping_response(challenge if isinstance(challenge, str) else None, PLUGIN_NAME, conf.load().reports_enabled)
+    return ping_response(challenge if isinstance(challenge, str) else None, PLUGIN_SLUG, conf.load().reports_enabled)
 
 
 def run(action: str, options: conf.Options | None = None, request=None, http_status: int = 401) -> ReporterResult | None:

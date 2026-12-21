@@ -44,7 +44,7 @@ test "$(curl -s -o /dev/null -w '%{http_code}' "$B/en/admin/djangocms_supertext/
 reports=$(curl -sf $STAND_IN/reports)
 grep > /dev/null '"event":"installed"' <<< "$reports"
 grep > /dev/null '"event":"check"' <<< "$reports"
-grep > /dev/null '"name":"djangoCMS-Supertext-Translation"' <<< "$reports"
+grep > /dev/null '"name":"djangocms-supertext-translation"' <<< "$reports"
 grep > /dev/null '"name":"django CMS"' <<< "$reports"
 grep > /dev/null '/en/admin/djangocms_supertext/translation/ping/' <<< "$reports"
 if grep -qF anything <<< "$reports"; then echo "The API key appeared in a report"; exit 1; fi

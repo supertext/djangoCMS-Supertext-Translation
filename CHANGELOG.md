@@ -4,6 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `djangocms-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `djangoCMS-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Changed: the demo runs psycopg 3.3.10 (was 3.3.9).
 
 ## 1.1.0 — 2026-11-26

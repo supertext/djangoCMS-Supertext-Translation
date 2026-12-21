@@ -42,7 +42,7 @@ def test_settings_page_reports_installed_once(admin_client, no_live_services):
     [report] = no_live_services.reports
     assert report["event"] == "installed"
     assert report["site_url"] == "http://testserver"
-    assert report["plugin"] == {"name": "djangoCMS-Supertext-Translation", "version": __version__}
+    assert report["plugin"] == {"name": "djangocms-supertext-translation", "version": __version__}
     assert report["system"]["name"] == "django CMS" and report["system"]["version"]
     assert report["runtime"]["name"] == "Python"
     assert report["sdk_version"] == SDK_VERSION
@@ -116,7 +116,7 @@ def test_ping(client):
     response = client.get(PING, {"challenge": CHALLENGE})  # no login
     assert response.status_code == 200
     assert response["Content-Type"] == "application/json" and response["Cache-Control"] == "no-store"
-    assert json.loads(response.content) == {"ok": True, "plugin": "djangoCMS-Supertext-Translation", "challenge": CHALLENGE}
+    assert json.loads(response.content) == {"ok": True, "plugin": "djangocms-supertext-translation", "challenge": CHALLENGE}
     assert client.get(PING, {"challenge": "<script>"}).status_code == 400
     assert client.get(PING).status_code == 400
     assert client.post(PING, {"challenge": CHALLENGE}).status_code == 405
